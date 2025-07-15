@@ -1,5 +1,10 @@
 ---
+datasets:
+- microsoft/NOTSOFAR
+- edinburghcstr/ami
 library_name: transformers
+license: apache-2.0
+pipeline_tag: automatic-speech-recognition
 tags:
 - speech
 - automatic-speech-recognition
@@ -9,11 +14,6 @@ tags:
 - meeting-transcription
 - DiCoW
 - BUT-FIT
-pipeline_tag: automatic-speech-recognition
-license: apache-2.0
-datasets:
-- microsoft/NOTSOFAR
-- edinburghcstr/ami
 ---
 
 # 🧠 DiCoW\_v3.2 — BUT-FIT Model for MT-ASR
