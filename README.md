@@ -38,7 +38,7 @@ This repository hosts the **DiCoW\_v3.2** model developed by [BUT Speech@FIT](ht
 
 * Updated **learning schedule**
 * Improved **hallucination detection & mitigation** during inference
-* 
+
 ---
 
 
