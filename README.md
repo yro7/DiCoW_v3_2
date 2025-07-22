@@ -134,24 +134,6 @@ If you use this model, please cite the following works:
     doi={10.1109/ICASSP49660.2025.10887683}
 }
 
-@inproceedings{polok24_chime,
-  title     = {BUT/JHU System Description for CHiME-8 NOTSOFAR-1 Challenge},
-  author    = {Alexander Polok and Dominik Klement and Jiangyu Han and Šimon Sedláček and Bolaji Yusuf and Matthew Maciejewski and Matthew S Wiesner and Lukáš Burget},
-  year      = {2024},
-  booktitle = {8th International Workshop on Speech Processing in Everyday Environments (CHiME 2024)},
-  pages     = {18--22},
-  doi       = {10.21437/CHiME.2024-4},
-}
-
-@misc{polok2025mlcslmchallenge,
-    title={BUT System for the MLC-SLM Challenge}, 
-    author={Alexander Polok and Jiangyu Han and Dominik Klement and Samuele Cornell and Jan Černocký and Lukáš Burget},
-    year={2025},
-    eprint={2506.13414},
-    archivePrefix={arXiv},
-    primaryClass={eess.AS},
-    url={https://arxiv.org/abs/2506.13414}, 
-}
 ```
 
 ---
