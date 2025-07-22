@@ -149,7 +149,7 @@
     "<|zh|>": 50260
   },
   "language": null,
-  "max_initial_timestamp_index": 50,
+  "max_initial_timestamp_index": null,
   "max_length": 448,
   "mt_num_speakers": 1,
   "no_timestamps_token_id": 50364,
