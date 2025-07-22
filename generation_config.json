@@ -29,10 +29,7 @@
   "apply_fddt_to_n_layers": -1,
   "apply_target_amp_to_n_layers": -1,
   "attn_implementation": "flash_attention_2",
-  "begin_suppress_tokens": [
-    220,
-    50257
-  ],
+  "begin_suppress_tokens": null,
   "bos_token_id": 50257,
   "ctc_margin": 0,
   "ctc_weight": 0,
