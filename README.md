@@ -10,7 +10,7 @@ tags:
 - DiCoW
 - BUT-FIT
 pipeline_tag: automatic-speech-recognition
-license: mit
+license: cc-by-4.0
 datasets:
 - microsoft/NOTSOFAR
 - edinburghcstr/ami
@@ -19,6 +19,8 @@ datasets:
 # 🧠 DiCoW\_v3.2 — BUT-FIT Model for MT-ASR
 
 This repository hosts the **DiCoW\_v3.2** model developed by [BUT Speech@FIT](https://github.com/BUTSpeechFIT), tailored for **multi-talker automatic speech recognition (MT-ASR)**.
+
+This model is available under the terms of CC BY 4.0. It incorporates an MIT-licensed base model and CC BY 4.0 licensed training data.
 
 ## 🔧 Key Improvements over DiCoW v1
 
