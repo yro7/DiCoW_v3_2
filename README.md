@@ -10,7 +10,7 @@ tags:
 - DiCoW
 - BUT-FIT
 pipeline_tag: automatic-speech-recognition
-license: apache-2.0
+license: mit
 datasets:
 - microsoft/NOTSOFAR
 - edinburghcstr/ami
