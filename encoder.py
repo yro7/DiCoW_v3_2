@@ -1,18 +1,18 @@
 import torch
 from torch import nn
 from transformers.modeling_outputs import CausalLMOutput, BaseModelOutput
+# Compatibility fallback for Transformers versions
+# - Transformers <= 4.38: WHISPER_ATTENTION_CLASSES is available
+# - Transformers >= 4.39 (including 4.55.0): WHISPER_ATTENTION_CLASSES removed, use WhisperAttention dispatcher
+from transformers.models.whisper.modeling_whisper import WhisperEncoder, WhisperEncoderLayer
 try:
-    from transformers.models.whisper.modeling_whisper import WhisperEncoder, WhisperEncoderLayer, WHISPER_ATTENTION_CLASSES
+    from transformers.models.whisper.modeling_whisper import WHISPER_ATTENTION_CLASSES
 except ImportError:
-    from transformers.models.whisper.modeling_whisper import WhisperEncoder, WhisperEncoderLayer, WhisperAttention, WhisperSdpaAttention
-    try:
-        from transformers.models.whisper.modeling_whisper import WhisperFlashAttention2
-    except ImportError:
-        WhisperFlashAttention2 = WhisperAttention
+    from transformers.models.whisper.modeling_whisper import WhisperAttention
     WHISPER_ATTENTION_CLASSES = {
         "eager": WhisperAttention,
-        "sdpa": WhisperSdpaAttention,
-        "flash_attention_2": WhisperFlashAttention2,
+        "sdpa": WhisperAttention,
+        "flash_attention_2": WhisperAttention,
     }
 
 from .FDDT import FDDT
@@ -256,7 +256,7 @@ class DiCoWEncoder(WhisperEncoder):
                 layer_head_mask=None,
             )
         elif hasattr(self, "additional_self_attention_layer"):
-            inter_output, _, __ = self.additional_self_attention_layer(
+            inter_output, _ = self.additional_self_attention_layer(
                 outputs.last_hidden_state,
                 attention_mask=None,
                 output_attentions=output_attentions,

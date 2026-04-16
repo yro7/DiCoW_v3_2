@@ -31,9 +31,8 @@ class WhisperTimeStampLogitsProcessorCustom(WhisperTimeStampLogitsProcessor):
             else getattr(generate_config, "_detect_timestamp_from_logprob", True)
         )
 
-        num_forced_ids = (
-            len(generate_config.forced_decoder_ids) if generate_config.forced_decoder_ids is not None else 0
-        )
+        _forced_decoder_ids = getattr(generate_config, "forced_decoder_ids", None)
+        num_forced_ids = len(_forced_decoder_ids) if _forced_decoder_ids is not None else 0
         self.begin_index = begin_index or (num_forced_ids + 1)
 
         self.max_initial_timestamp_index = getattr(generate_config, "max_initial_timestamp_index", None)
