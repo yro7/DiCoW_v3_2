@@ -2,7 +2,19 @@ import torch
 from torch import nn
 from transformers import WhisperConfig
 from transformers.activations import ACT2FN
-from transformers.models.whisper.modeling_whisper import WHISPER_ATTENTION_CLASSES
+try:
+    from transformers.models.whisper.modeling_whisper import WHISPER_ATTENTION_CLASSES
+except ImportError:
+    from transformers.models.whisper.modeling_whisper import WhisperAttention, WhisperSdpaAttention
+    try:
+        from transformers.models.whisper.modeling_whisper import WhisperFlashAttention2
+    except ImportError:
+        WhisperFlashAttention2 = WhisperAttention
+    WHISPER_ATTENTION_CLASSES = {
+        "eager": WhisperAttention,
+        "sdpa": WhisperSdpaAttention,
+        "flash_attention_2": WhisperFlashAttention2,
+    }
 import torch.nn.functional as F
 from .coattention import CoAttention
 from .layers import CustomLinear, CustomDiagonalLinear, Gate

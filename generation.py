@@ -55,6 +55,8 @@ class DiCoWGenerationMixin(WhisperForConditionalGeneration):
         model_kwargs = super()._prepare_encoder_decoder_kwargs_for_generation(
             inputs_tensor, model_kwargs, model_input_name, generation_config
         )
+        # Ensure output_hidden_states is in model_kwargs
+        model_kwargs["output_hidden_states"] = True
         self.encoder_logits = model_kwargs["encoder_outputs"].logits
 
         return model_kwargs
@@ -1436,15 +1438,14 @@ class DiCoWGenerationMixin(WhisperForConditionalGeneration):
         gen_config_copy = copy.deepcopy(generation_config)
         gen_config_copy.forced_decoder_ids = None
         processors = super()._get_logits_processor(
-            gen_config_copy,
-            input_ids_seq_length,
-            encoder_input_ids,
-            prefix_allowed_tokens_fn,
-            logits_processor,
-            device,
-            model_kwargs,
-            negative_prompt_ids,
-            negative_prompt_attention_mask,
+            generation_config=gen_config_copy,
+            input_ids_seq_length=input_ids_seq_length,
+            encoder_input_ids=encoder_input_ids,
+            prefix_allowed_tokens_fn=prefix_allowed_tokens_fn,
+            logits_processor=logits_processor,
+            model_kwargs=model_kwargs,
+            negative_prompt_ids=negative_prompt_ids,
+            negative_prompt_attention_mask=negative_prompt_attention_mask,
         )
         if hasattr(generation_config, "ctc_weight") and generation_config.ctc_weight > 0:
             enc_logits = self.encoder_logits

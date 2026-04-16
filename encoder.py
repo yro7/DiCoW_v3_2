@@ -1,7 +1,19 @@
 import torch
 from torch import nn
 from transformers.modeling_outputs import CausalLMOutput, BaseModelOutput
-from transformers.models.whisper.modeling_whisper import WhisperEncoder, WhisperEncoderLayer, WHISPER_ATTENTION_CLASSES
+try:
+    from transformers.models.whisper.modeling_whisper import WhisperEncoder, WhisperEncoderLayer, WHISPER_ATTENTION_CLASSES
+except ImportError:
+    from transformers.models.whisper.modeling_whisper import WhisperEncoder, WhisperEncoderLayer, WhisperAttention, WhisperSdpaAttention
+    try:
+        from transformers.models.whisper.modeling_whisper import WhisperFlashAttention2
+    except ImportError:
+        WhisperFlashAttention2 = WhisperAttention
+    WHISPER_ATTENTION_CLASSES = {
+        "eager": WhisperAttention,
+        "sdpa": WhisperSdpaAttention,
+        "flash_attention_2": WhisperFlashAttention2,
+    }
 
 from .FDDT import FDDT
 from .config import DiCoWConfig
